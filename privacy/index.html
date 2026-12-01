@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Политика конфиденциальности - ORDO Furniture</title>
+<meta name="description" content="Как ORDO Furniture обрабатывает данные из заявок с сайта: имя, телефон и описание задачи.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://songokura.github.io/ordo/privacy/">
+<meta name="theme-color" content="#EFECE6">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/inter-tight-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css?v=20261201-1">
+<script src="https://lead-bot.sultan-askarov-kz.workers.dev/t.js" data-site="ordo" defer></script>
+</head>
+<body class="pol-page">
+<header class="hdr scrolled">
+  <div class="hdr-in">
+    <a class="logo" href="../" aria-label="ORDO Furniture - на главную"><span class="logo-a">ORDO</span><span class="logo-b">FURNITURE</span></a>
+    <div class="hdr-right">
+      <div class="lang" role="group" aria-label="Язык сайта">
+        <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+        <button type="button" data-lang="kk" aria-pressed="false">KZ</button>
+      </div>
+      <a class="btn btn-line pol-back" href="../"><span data-i18n="p.back">На главную</span></a>
+    </div>
+  </div>
+</header>
+<main class="pol">
+  <div class="wrap">
+    <p class="kicker" data-i18n="p.k">ДОКУМЕНТЫ</p>
+    <h1 data-i18n="p.h">Политика конфиденциальности</h1>
+    <p class="lead" data-i18n="p.lead">Как мы обрабатываем данные, которые вы оставляете на сайте.</p>
+    <section>
+      <h2 data-i18n="p.1h">Кто обрабатывает данные</h2>
+      <p data-i18n="p.1t">ИП «Томирис Сабит» (бренд ORDO Furniture), ИИН 000814650516, г. Астана, ул. Калдаякова, 28, НП&nbsp;12.</p>
+    </section>
+    <section>
+      <h2 data-i18n="p.2h">Какие данные мы получаем</h2>
+      <p data-i18n="p.2t">Имя, номер телефона, выбранное направление и комментарий из формы заявки, а также сообщения, которые вы отправляете нам в WhatsApp, по телефону или на email.</p>
+    </section>
+    <section>
+      <h2 data-i18n="p.3h">Зачем</h2>
+      <p data-i18n="p.3t">Чтобы связаться с вами, согласовать выезд, подготовить расчёт и договор. Данные не продаём и не передаём третьим лицам, кроме случаев, предусмотренных законодательством Республики Казахстан.</p>
+    </section>
+    <section>
+      <h2 data-i18n="p.4h">Учёт обращений</h2>
+      <p data-i18n="p.4t">Сайт фиксирует нажатия на кнопки звонка и WhatsApp и отправку формы: время, канал связи, тип устройства и рекламный источник перехода. Это нужно, чтобы ни одно обращение не потерялось.</p>
+    </section>
+    <section>
+      <h2 data-i18n="p.5h">Как отозвать согласие</h2>
+      <p data-i18n="p.5t">Напишите на ansarsairam99@gmail.com или позвоните по номеру +7&nbsp;705&nbsp;911&nbsp;78&nbsp;90 - удалим ваши данные из учёта заявок.</p>
+    </section>
+  </div>
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <p data-i18n="p.ft">ORDO Furniture - производство мебели на заказ, Астана</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var V = '20261201-1', saved = null, q = /[?&]lang=(ru|kk)/.exec(location.search);
+  try { saved = localStorage.getItem('ordo-lang'); } catch (e) {}
+  var els = [].slice.call(document.querySelectorAll('[data-i18n]'));
+  els.forEach(function (el) { el.setAttribute('data-ru-html', el.innerHTML); });
+  var ruT = document.title;
+  function apply(lang) {
+    var d = lang === 'kk' ? window.PRIVACY_KK || {} : null;
+    els.forEach(function (el) { var k = el.getAttribute('data-i18n'); el.innerHTML = d && d[k] != null ? d[k] : el.getAttribute('data-ru-html'); });
+    document.title = d && d.title ? d.title : ruT;
+    document.documentElement.lang = lang === 'kk' ? 'kk' : 'ru';
+    [].forEach.call(document.querySelectorAll('.lang button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false'); });
+    try { localStorage.setItem('ordo-lang', lang); } catch (e) {}
+  }
+  function setLang(lang) {
+    if (lang !== 'kk' || window.PRIVACY_KK) return apply(lang);
+    var s = document.createElement('script'); s.src = '../assets/lang/privacy-kk.js?v=' + V;
+    s.onload = function () { apply('kk'); }; document.head.appendChild(s);
+  }
+  [].forEach.call(document.querySelectorAll('.lang button'), function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); }); });
+  if ((q ? q[1] : saved) === 'kk') setLang('kk');
+})();
+</script>
+</body>
+</html>
