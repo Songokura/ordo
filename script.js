@@ -582,7 +582,7 @@
 
   /* ГЕРОЙ */
   var hero = $('.hero'), scene = $('#scene'), scBg = $('#scBg'), scMain = $('#scMain');
-  var CB = { cx: 25, cy: 72, w: 600, h: 530 }, heroTL = null, heroAuto = false, curSc = 'ostrovki';
+  var CB = { cx: 25, cy: 72, w: 600, h: 530 }, heroTL = null, curSc = 'ostrovki';
   function frame() {
     var W = scene.clientWidth, H = scene.clientHeight, fx, fy, fw, fh;
     if (!W || !H) return;
@@ -604,7 +604,21 @@
     if (heroTL) heroTL.kill();
     heroTL = buildTL(scMain);
     if (RM) { heroTL.progress(1); return; }
-    if (auto) { heroAuto = true; gsap.fromTo(heroTL, { time: 0 }, { time: heroTL.duration(), duration: heroTL.duration() * 0.5, ease: 'none', overwrite: true }); }
+    if (auto) playHero(0);
+  }
+  /* сборка героя идёт сама, без привязки к прокрутке; кнопка «Повторить» запускает её заново */
+  var heroPlay = null;
+  function playHero(delay) {
+    if (!hasG || !heroTL) return;
+    if (RM) { heroTL.progress(1); return; }
+    var bar = $('#heroBar'), g = heroTL.labels.ghost || 0, d = heroTL.duration();
+    if (heroPlay) heroPlay.kill();
+    gsap.killTweensOf(heroTL);
+    heroTL.pause(0);
+    bar.style.transform = 'scaleX(0)';
+    heroPlay = gsap.timeline({ delay: delay || 0 })
+      .to(heroTL, { time: g, duration: 1.4, ease: 'power1.inOut' })
+      .to(heroTL, { time: d, duration: Math.max(2.6, (d - g) * 0.5), ease: 'power1.inOut', onUpdate: function () { bar.style.transform = 'scaleX(' + this.progress() + ')'; } });
   }
   function heroInit() {
     var bg = S.make(S.mall, {});
@@ -633,25 +647,11 @@
       var dx = (ax === 'x' ? 1 : -1) * len * CX * U, dy = len * 0.5 * U;
       walkers.push(gsap.fromTo(el, { x: 0, y: 0 }, { x: dx, y: dy, duration: dur, ease: 'none', repeat: -1, yoyo: true, delay: -i * 3 }));
     });
-    var bar = $('#heroBar');
-    var ghostT = heroTL.labels.ghost;
-    if (window.innerWidth < 900) {
-      /* телефон: герой в один экран, островок собирается сам после интро */
-      heroAuto = true;
-      gsap.timeline({ delay: 0.25 })
-        .to(heroTL, { time: ghostT, duration: 1.4, ease: 'power1.inOut' })
-        .to(heroTL, { time: heroTL.duration(), duration: 2.6, ease: 'power1.inOut', onUpdate: function () { bar.style.transform = 'scaleX(' + this.progress() + ')'; } });
-    } else gsap.to(heroTL, { time: ghostT, duration: 1.6, ease: 'power1.inOut', delay: 0.25 });
+    playHero(0.25);
+    var rep = $('#replay');
+    if (rep) rep.addEventListener('click', function () { playHero(0); });
     ScrollTrigger.create({
-      trigger: hero, start: 'top top', end: function () { return window.innerWidth < 900 ? 'bottom top' : 'bottom bottom'; },
-      onUpdate: function (st) {
-        if (window.innerWidth < 900) return;
-        var p = Math.min(1, st.progress / 0.86);
-        bar.style.transform = 'scaleX(' + p + ')';
-        if (heroAuto || !heroTL) return;
-        var g = heroTL.labels.ghost, d = heroTL.duration();
-        gsap.to(heroTL, { time: g + (d - g) * p, duration: 0.6, ease: 'power2.out', overwrite: true });
-      },
+      trigger: hero, start: 'top top', end: 'bottom top',
       onToggle: function (st) { scene.classList.toggle('paused', !st.isActive); walkers.forEach(function (t) { st.isActive ? t.play() : t.pause(); }); }
     });
   }

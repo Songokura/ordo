@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/inter-tight-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261201-1">
+<link rel="stylesheet" href="styles.css?v=20261203-1">
 <noscript><style>.hero{height:auto}.hero-pin{position:relative;min-height:100svh}.hero-tabs,.hero-bar,.scene .sc-layer,.ico,.dir-vis .iso,.who-vis .iso,.objs-grid .ph .iso,.prod-vis .iso{display:none}</style></noscript>
 <script type="application/ld+json">
 {
@@ -67,6 +67,7 @@
   <symbol id="ic-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
   <symbol id="ic-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
   <symbol id="ic-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 6h18v12H3zM3 7l9 6 9-6"/></symbol>
+  <symbol id="ic-rep" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4.4h4.4"/></symbol>
   <symbol id="ic-arr" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
 </svg>
 
@@ -116,7 +117,7 @@
       </div>
     </div>
     <div class="hero-tabs">
-      <p class="tabs-cap" data-i18n="hero.tabs">Выберите помещение</p>
+      <div class="tabs-cap"><span data-i18n="hero.tabs">Выберите помещение</span><button type="button" class="replay" id="replay"><svg width="16" height="16" aria-hidden="true"><use href="#ic-rep"/></svg><span data-i18n="hero.replay">Повторить</span></button></div>
       <div class="tabs" id="tabs">
         <button type="button" class="on" aria-pressed="true" data-sc="ostrovki" data-i18n="tab.1">Островок</button>
         <button type="button" aria-pressed="false" data-sc="apteki" data-i18n="tab.2">Аптека</button>
@@ -157,18 +158,6 @@
       <p class="lead" data-i18n="dir.lead">Стоимость рассчитывается индивидуально - по размерам, материалам и задаче заказчика.</p>
     </div>
 
-    <article class="dir" id="ostrovki">
-      <div class="dir-vis"><svg class="iso" data-sc="ostrovki" aria-hidden="true"></svg><noscript><img class="iso-static" src="assets/scene/ostrovki.svg" alt="" loading="lazy" width="900" height="620"></noscript></div>
-      <div class="dir-txt">
-        <p class="kicker" data-i18n="d1.k">ОСТРОВКИ</p>
-        <h3 data-i18n="d1.h">Торговые островки на заказ</h3>
-        <p data-i18n="d1.t">Изготавливаем островки по размерам торговой площади и задачам точки продаж.</p>
-        <h4 data-i18n="d1.sh">Бренд-зоны и мебель для шоурумов</h4>
-        <p data-i18n="d1.st">Оформляем бренд-зоны и шоурумы в фирменном стиле заказчика.</p>
-        <a class="btn btn-red" href="https://wa.me/77059117890" data-wa="Здравствуйте, нужен расчёт: торговый островок." target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#ic-wa"/></svg><span data-i18n="d1.b">Рассчитать островок</span></a>
-      </div>
-    </article>
-
     <article class="dir" id="apteki">
       <div class="dir-vis"><svg class="iso" data-sc="apteki" aria-hidden="true"></svg><noscript><img class="iso-static" src="assets/scene/apteki.svg" alt="" loading="lazy" width="900" height="620"></noscript></div>
       <div class="dir-txt">
@@ -186,6 +175,18 @@
         <h3 data-i18n="d3.h">Мебель для заведений</h3>
         <p data-i18n="d3.t">Изготавливаем мебель для залов и зон обслуживания по проекту или эскизу заказчика.</p>
         <a class="btn btn-red" href="https://wa.me/77059117890" data-wa="Здравствуйте, нужен расчёт: мебель для заведения." target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#ic-wa"/></svg><span data-i18n="d3.b">Рассчитать мебель для заведения</span></a>
+      </div>
+    </article>
+
+    <article class="dir" id="ostrovki">
+      <div class="dir-vis"><svg class="iso" data-sc="ostrovki" aria-hidden="true"></svg><noscript><img class="iso-static" src="assets/scene/ostrovki.svg" alt="" loading="lazy" width="900" height="620"></noscript></div>
+      <div class="dir-txt">
+        <p class="kicker" data-i18n="d1.k">ОСТРОВКИ</p>
+        <h3 data-i18n="d1.h">Торговые островки на заказ</h3>
+        <p data-i18n="d1.t">Изготавливаем островки по размерам торговой площади и задачам точки продаж.</p>
+        <h4 data-i18n="d1.sh">Бренд-зоны и мебель для шоурумов</h4>
+        <p data-i18n="d1.st">Оформляем бренд-зоны и шоурумы в фирменном стиле заказчика.</p>
+        <a class="btn btn-red" href="https://wa.me/77059117890" data-wa="Здравствуйте, нужен расчёт: торговый островок." target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#ic-wa"/></svg><span data-i18n="d1.b">Рассчитать островок</span></a>
       </div>
     </article>
 
@@ -396,6 +397,6 @@
 <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
 <script defer src="assets/vendor/SplitText.min.js"></script>
 <script defer src="assets/vendor/lenis.min.js"></script>
-<script defer src="script.js?v=20261201-1"></script>
+<script defer src="script.js?v=20261203-1"></script>
 </body>
 </html>
