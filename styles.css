@@ -139,6 +139,8 @@ h3{font-size:clamp(1.25rem,1.7vw,1.6rem);line-height:1.15;font-weight:600;letter
   .tabs-cap{padding:0 var(--pad);margin-bottom:8px}
   .tabs{flex-wrap:wrap;gap:6px;padding:0 var(--pad)}
   .tabs button{padding:9px 13px;font-size:14px;min-height:40px}
+  .hero-tabs::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:-36px;bottom:-20px;background:linear-gradient(180deg,rgba(239,236,230,0) 0,var(--bg) 36px);pointer-events:none}
+  .tabs button:not(.on){background:#fff}
   .fog{background:linear-gradient(180deg,var(--bg) 0,var(--bg) 40%,rgba(239,236,230,0) 60%),linear-gradient(0deg,var(--bg) 0,rgba(239,236,230,0) 22%)}
   .hero-bar{bottom:8px;left:var(--pad);right:var(--pad)}
 }
